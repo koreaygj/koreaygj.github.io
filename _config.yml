@@ -101,7 +101,6 @@ analytics:
 # Site Author
 author:
   name: "Yang Gyeong Jin"
-  avatar: "/assets/images/avatar.jpg" # path of avatar image, e.g. "/assets/images/bio-photo.jpg"
   bio: "Undergraduate student researching perception for autonomous driving and computer vision."
   location: "South Korea"
   links:

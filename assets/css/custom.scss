@@ -2,7 +2,7 @@
 # Custom overrides loaded after the theme's main.css (see _includes/head/custom.html)
 ---
 
-/* UI colors switch with the OS theme; main-dark.css handles the rest of the theme */
+/* UI colors (light theme only) */
 :root {
   --ui-fg: #1f2328;
   --ui-muted: #6e7781;
@@ -13,17 +13,6 @@
   --ui-inline-code: rgba(175, 184, 193, 0.2);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ui-fg: #e6e8eb;
-    --ui-muted: #9aa3ad;
-    --ui-faint: #6f7883;
-    --ui-line: #2a2f37;
-    --ui-accent: #6ea2ff;
-    --ui-chip: #1d2a40;
-    --ui-inline-code: rgba(110, 118, 129, 0.35);
-  }
-}
 
 $fg: var(--ui-fg);
 $muted: var(--ui-muted);
@@ -542,4 +531,9 @@ $reading-width: 760px;
 // Mobile profile: the "팔로우" button was narrow enough to stack one character per line
 .author__urls-wrapper .btn {
   white-space: nowrap;
+}
+
+// No profile photo: drop the left padding the theme leaves for the avatar on mobile
+.author__content {
+  padding-left: 0;
 }
