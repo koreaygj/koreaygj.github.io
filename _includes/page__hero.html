@@ -1,12 +1,16 @@
-{% capture overlay_img_path %}{{ page.header.overlay_image | relative_url }}{% endcapture %}
+{% comment %} `banner:` is a one-line shortcut for header.overlay_image (+ a 0.5 dark filter) {% endcomment %}
+{% assign hero_image = page.banner | default: page.header.overlay_image %}
+{% assign hero_filter = page.header.overlay_filter %}
+{% if page.banner and hero_filter == nil %}{% assign hero_filter = "0.5" %}{% endif %}
+{% if hero_image %}{% capture overlay_img_path %}{{ hero_image | relative_url }}{% endcapture %}{% endif %}
 
-{% if page.header.overlay_filter contains "gradient" %}
-  {% capture overlay_filter %}{{ page.header.overlay_filter }}{% endcapture %}
-{% elsif page.header.overlay_filter contains "rgba" %}
-  {% capture overlay_filter %}{{ page.header.overlay_filter }}{% endcapture %}
+{% if hero_filter contains "gradient" %}
+  {% capture overlay_filter %}{{ hero_filter }}{% endcapture %}
+{% elsif hero_filter contains "rgba" %}
+  {% capture overlay_filter %}{{ hero_filter }}{% endcapture %}
   {% capture overlay_filter %}linear-gradient({{ overlay_filter }}, {{ overlay_filter }}){% endcapture %}
-{% elsif page.header.overlay_filter %}
-  {% capture overlay_filter %}rgba(0, 0, 0, {{ page.header.overlay_filter }}){% endcapture %}
+{% elsif hero_filter %}
+  {% capture overlay_filter %}rgba(0, 0, 0, {{ hero_filter }}){% endcapture %}
   {% capture overlay_filter %}linear-gradient({{ overlay_filter }}, {{ overlay_filter }}){% endcapture %}
 {% endif %}
 
@@ -18,10 +22,10 @@
 
 {% assign image_description = image_description | markdownify | strip_html | strip_newlines | escape_once %}
 
-<div class="page__hero{% if page.header.overlay_color or page.header.overlay_image %}--overlay{% endif %}"
+<div class="page__hero{% if page.header.overlay_color or hero_image %}--overlay{% endif %}"
   style="{% if page.header.overlay_color %}background-color: {{ page.header.overlay_color | default: 'transparent' }};{% endif %} {% if overlay_img_path %}background-image: {% if overlay_filter %}{{ overlay_filter }}, {% endif %}url('{{ overlay_img_path }}');{% endif %}"
 >
-  {% if page.header.overlay_color or page.header.overlay_image %}
+  {% if page.header.overlay_color or hero_image %}
     <div class="wrapper">
       <h1 id="page-title" class="page__title" itemprop="headline">
         {% if paginator and site.paginate_show_page_num %}

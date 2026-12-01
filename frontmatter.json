@@ -12,6 +12,17 @@
           "type": "string"
         },
         {
+          "title": "배너 이미지",
+          "name": "banner",
+          "type": "image",
+          "description": "글 상단 배너 + 목록 썸네일. 비워두면 배너 없이 표시됩니다."
+        },
+        {
+          "title": "요약 (홈 목록에 표시)",
+          "name": "excerpt",
+          "type": "string"
+        },
+        {
           "title": "categories",
           "name": "categories",
           "type": "categories"
@@ -29,7 +40,7 @@
             {
               "title": "overlay_filter",
               "name": "overlay_filter",
-              "type": "datetime"
+              "type": "string"
             },
             {
               "title": "teaser",

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="KOR-LAMB">
+  <title>KOR-LAMB</title>
+  <style>
+    .wool { fill: #1f2328; } .eye { fill: #ffffff; }
+    @media (prefers-color-scheme: dark) { .wool { fill: #e6e8eb; } .eye { fill: #15171c; } }
+  </style>
+  <g class="wool">
+    <circle cx="20" cy="26" r="10"/>
+    <circle cx="32" cy="20" r="11"/>
+    <circle cx="44" cy="26" r="10"/>
+    <circle cx="24" cy="38" r="10"/>
+    <circle cx="40" cy="38" r="10"/>
+    <circle cx="32" cy="42" r="10"/>
+    <circle cx="32" cy="31" r="11"/>
+  </g>
+  <circle class="eye" cx="27" cy="34" r="2.6"/>
+  <circle class="eye" cx="37" cy="34" r="2.6"/>
+</svg>

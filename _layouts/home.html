@@ -4,19 +4,48 @@ layout: archive
 
 {{ content }}
 
-<h3 class="archive__subtitle">{{ site.data.ui-text[site.locale].recent_posts | default: "Recent Posts" }}</h3>
-
 {% if paginator %}
   {% assign posts = paginator.posts %}
 {% else %}
   {% assign posts = site.posts %}
 {% endif %}
 
-{% assign entries_layout = page.entries_layout | default: 'list' %}
-<div class="entries-{{ entries_layout }}">
-  {% for post in posts %}
-    {% include archive-single.html type=entries_layout %}
-  {% endfor %}
-</div>
+<section class="post-list" aria-labelledby="post-list-title">
+  <h2 id="post-list-title" class="post-list__label">{{ site.data.ui-text[site.locale].recent_posts | default: "최근 포스트" }}</h2>
+
+  <ul class="post-list__items">
+    {% assign current_year = "" %}
+    {% for post in posts %}
+      {% assign year = post.date | date: "%Y" %}
+      {% if year != current_year %}
+        {% assign current_year = year %}
+        <li class="post-list__year" aria-hidden="true">{{ year }}</li>
+      {% endif %}
+
+      {% comment %}
+        Only a hand-written front-matter `excerpt:` is shown. Jekyll's automatic
+        excerpt (the first paragraph, rendered as HTML) is often "Abstract" or a
+        heading, so it is skipped.
+      {% endcomment %}
+      {% assign summary = "" %}
+      {% unless post.excerpt contains "<" %}
+        {% assign summary = post.excerpt | strip_html | strip %}
+      {% endunless %}
+
+      <li class="post-list__item">
+        <time class="post-list__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m.%d" }}</time>
+        <a class="post-list__link" href="{{ post.url | relative_url }}">
+          <span class="post-list__title">{{ post.title | markdownify | strip_html | strip }}</span>
+          {% if summary != "" %}<span class="post-list__summary">{{ summary | truncate: 120 }}</span>{% endif %}
+          {% if post.categories.size > 0 %}
+            <span class="post-list__meta">
+              {% for category in post.categories limit: 2 %}<span class="post-list__chip">{{ category }}</span>{% endfor %}
+            </span>
+          {% endif %}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
 
 {% include paginator.html %}

@@ -2,11 +2,13 @@
 layout: default
 ---
 
-{% if page.header.overlay_color or page.header.overlay_image or
-page.header.image %} {% include page__hero.html %} {% elsif page.header.video.id
-and page.header.video.provider %} {% include page__hero_video.html %} {% endif
-%} {% if page.url != "/" and site.breadcrumbs %} {% unless paginator %} {%
-include breadcrumbs.html %} {% endunless %} {% endif %}
+{% comment %}
+  Posts no longer use the full-width overlay hero. A banner (`banner:` or
+  header.overlay_image) is shown as a rounded image above the title instead.
+{% endcomment %}
+{% assign banner_image = page.banner | default: page.header.overlay_image | default: page.header.image %}
+{% if page.header.video.id and page.header.video.provider %}{% include page__hero_video.html %}{% endif %}
+{% if page.url != "/" and site.breadcrumbs %}{% unless paginator %}{% include breadcrumbs.html %}{% endunless %}{% endif %}
 
 <div id="main" role="main">
   {% include sidebar.html %}
@@ -27,17 +29,27 @@ include breadcrumbs.html %} {% endunless %} {% endif %}
     />{% endif %}
 
     <div class="page__inner-wrap">
-      {% unless page.header.overlay_color or page.header.overlay_image %}
-      <header>
+      <header class="post-header">
+        {% if banner_image %}
+        <figure class="post-banner">
+          <img src="{{ banner_image | relative_url }}" alt="{{ page.header.image_description | default: page.title | strip_html | escape_once }}">
+        </figure>
+        {% endif %}
         {% if page.title %}
         <h1 id="page-title" class="page__title" itemprop="headline">
-          {{ page.title | markdownify | remove: "
-          <p>" | remove: "</p>
-          " }}
+          {{ page.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}
         </h1>
-        {% endif %} {% include page__meta.html %}
+        {% endif %}
+        {% if page.tagline %}<p class="post-header__lead">{{ page.tagline }}</p>{% endif %}
+        {% if page.tags.size > 0 %}
+        <ul class="post-tags">
+          {% for tag in page.tags %}
+          <li><a class="post-tag" href="{{ site.tag_archive.path | default: '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% include page__meta.html %}
       </header>
-      {% endunless %}
 
       <section class="page__content" itemprop="text">
         {% if page.toc %}
@@ -45,13 +57,12 @@ include breadcrumbs.html %} {% endunless %} {% endif %}
           <nav class="toc">
             <header>
               <h4 class="nav__title">
-                <i class="fas fa-{{ page.toc_icon | default: 'file-alt' }}"></i>
                 {{ page.toc_label | default:
                 site.data.ui-text[site.locale].toc_label | default: "On this
                 page" }}
               </h4>
             </header>
-            {% include toc.html sanitize=true html=content h_min=1 h_max=6
+            {% include toc.html sanitize=true html=content h_min=1 h_max=3
             class="toc__menu" skip_no_ids=true %}
           </nav>
         </aside>

@@ -13,10 +13,13 @@ $paragraph-indent: false !default; // true, false (default)
 $indent-var: 1.3em !default;
 
 /* system typefaces */
-$serif: "RIDIBatang", Georgia, Times, serif !default;
-$sans-serif: "RIDIBatang", -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Roboto",
-  "Segoe UI", "Helvetica Neue", "Lucida Grande", Arial, sans-serif !default;
-$monospace: "RIDIBatang", Monaco, Consolas, "Lucida Console", monospace !default;
+// Pretendard is loaded as a web font (_includes/head/custom.html), so it renders the
+// same without a local install. The rest is each OS's default Korean UI font.
+$sans-serif: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
+  "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto,
+  "Helvetica Neue", Arial, sans-serif !default;
+$serif: $sans-serif !default;
+$monospace: "JetBrains Mono", D2Coding, Menlo, Consolas, "Noto Sans KR", monospace !default;
 
 /* sans serif typefaces */
 $sans-serif-narrow: $sans-serif !default;

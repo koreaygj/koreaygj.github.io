@@ -1,44 +1,23 @@
 <!-- custom.html -->
-<!-- Dynamic Favicon and Manifest for Dark/Light Mode -->
 
-<!-- Default Favicon -->
+<!-- Favicon / logo -->
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/logo/logo.svg' | relative_url }}" />
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/logo/logo-32.png' | relative_url }}" />
+<link rel="apple-touch-icon" href="{{ '/assets/logo/apple-touch-icon.png' | relative_url }}" />
+
+<!-- Body font: Pretendard (Korean + Latin), dynamic subset so only used glyphs load -->
 <link
-  rel="icon"
-  id="favicon"
-  type="image/png"
-  href="/assets/icon/white-favicon/favicon-32x32.png"
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 />
 
-<!-- JavaScript for Dynamic Favicon and Manifest -->
-<script>
-  function updateThemeAssets() {
-    // Update Favicon
-    const favicon = document.getElementById("favicon");
-    if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      // Dark mode favicon
-      favicon.href = "/assets/icon/dark-favicon/favicon-32x32.png";
-    } else {
-      // Light mode favicon
-      favicon.href = "/assets/icon/white-favicon/favicon-32x32.png";
-    }
+<!-- Code font -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+/>
 
-    // Update Manifest
-    const oldManifest = document.querySelector("link[rel='manifest']");
-    if (oldManifest) oldManifest.parentNode.removeChild(oldManifest);
-
-    const manifest = document.createElement("link");
-    manifest.rel = "manifest";
-    manifest.href = window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "/assets/icon/dark-favicon/manifest.json"
-      : "/assets/icon/white-favicon/manifest.json";
-    document.head.appendChild(manifest);
-  }
-
-  // Initial setup
-  updateThemeAssets();
-
-  // Listen for theme changes
-  window
-    .matchMedia("(prefers-color-scheme: dark)")
-    .addEventListener("change", updateThemeAssets);
-</script>
+<!-- Custom styles (TOC, code blocks, masthead logo) -->
+<link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}" />
